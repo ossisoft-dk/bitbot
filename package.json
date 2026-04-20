@@ -1,0 +1,32 @@
+{
+  "name": "bitbot-unit-converter",
+  "displayName": "BitBot - Digital Unit Converter",
+  "description": "Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants)",
+  "version": "0.1.0",
+  "publisher": "bitbot",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bitbot.convert",
+        "title": "Convert Digital Units",
+        "category": "BitBot"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.2"
+  }
+}
