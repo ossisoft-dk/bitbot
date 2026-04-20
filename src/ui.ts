@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { UnitDef, UNITS } from './converter';
+import { UnitDef, UNITS, parseUnit } from './converter';
 
 export async function showUnitQuickPick(
   placeholder: string,
@@ -20,12 +20,18 @@ export async function showUnitQuickPick(
   return UNITS.find((u) => u.name === item.label)!;
 }
 
-export async function showValueInput(): Promise<number | undefined> {
+export async function showValueInput(): Promise<
+  { value: number; unit: UnitDef | undefined; separator: string } | undefined
+> {
   const raw = await vscode.window.showInputBox({
-    placeHolder: 'Enter a numeric value',
+    placeHolder: 'Enter a numeric value (e.g. 128kB)',
     validateInput: (text) => {
+      const parsed = parseUnit(text);
+      if (parsed) {
+        return null;
+      }
       const num = parseFloat(text);
-      return isNaN(num) ? 'Please enter a valid number' : null;
+      return isNaN(num) ? 'Please enter a valid number or unit (e.g. 128kB)' : null;
     },
   });
 
@@ -33,6 +39,13 @@ export async function showValueInput(): Promise<number | undefined> {
     return undefined;
   }
 
+  const parsed = parseUnit(raw);
+  if (parsed) {
+    return parsed;
+  }
+
   const value = parseFloat(raw);
-  return isNaN(value) ? undefined : value;
+  return isNaN(value)
+    ? undefined
+    : { value, unit: undefined, separator: ' ' };
 }

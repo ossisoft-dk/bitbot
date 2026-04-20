@@ -37,3 +37,20 @@ export function convert(value: number, from: UnitDef, to: UnitDef): number {
 export function findUnit(symbol: string): UnitDef | undefined {
   return UNITS.find((u) => u.symbol === symbol);
 }
+
+export function parseUnit(text: string): { value: number; unit: UnitDef; separator: string } | undefined {
+  const match = text.match(/^\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)(\s?)([a-zA-Z]+)\s*$/);
+  if (!match) {
+    return undefined;
+  }
+
+  const value = parseFloat(match[1]);
+  const separator = match[2];
+  const symbol = match[3];
+  const unit = findUnit(symbol);
+  if (!unit || isNaN(value)) {
+    return undefined;
+  }
+
+  return { value, unit, separator };
+}

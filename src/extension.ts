@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { convert } from './converter';
+import { UnitDef, convert, parseUnit } from './converter';
 import { formatNumber } from './formatter';
 import { showUnitQuickPick, showValueInput } from './ui';
 
@@ -11,47 +11,72 @@ export function activate(context: vscode.ExtensionContext) {
       const selection = editor?.selection;
       const hasSelection = selection && !selection.isEmpty;
 
-      const from = await showUnitQuickPick('Select unit to convert from');
-      if (!from) {
-        return;
-      }
-
+      let from: UnitDef | undefined;
       let value: number;
+      let outputSeparator = '';
+      let hasInputUnit = false;
+
       if (hasSelection) {
         const selectedText = editor!.document.getText(selection);
-        const parsed = parseFloat(selectedText);
-        if (isNaN(parsed)) {
-          vscode.window.showErrorMessage(
-            `Selected text "${selectedText}" is not a valid number`,
-          );
-          return;
+        const parsed = parseUnit(selectedText);
+        if (parsed) {
+          from = parsed.unit;
+          value = parsed.value;
+          outputSeparator = parsed.separator;
+          hasInputUnit = true;
+        } else {
+          const floatVal = parseFloat(selectedText);
+          if (isNaN(floatVal)) {
+            vscode.window.showErrorMessage(
+              `Selected text "${selectedText}" is not a valid number`,
+            );
+            return;
+          }
+          value = floatVal;
         }
-        value = parsed;
       } else {
         const parsed = await showValueInput();
         if (parsed === undefined) {
           return;
         }
-        value = parsed;
+        value = parsed.value;
+        if (parsed.unit) {
+          from = parsed.unit;
+          outputSeparator = parsed.separator;
+          hasInputUnit = true;
+        }
       }
 
-      const to = await showUnitQuickPick('Select unit to convert to');
-      if (!to) {
+      if (!from) {
+        const fromItem = await showUnitQuickPick('Select unit to convert from');
+        if (!fromItem) {
+          return;
+        }
+        from = fromItem;
+      }
+
+      const toItem = await showUnitQuickPick('Select unit to convert to');
+      if (!toItem) {
         return;
       }
+
+      const to = toItem;
 
       const result = convert(value, from, to);
       const formatted = formatNumber(result);
 
       if (editor) {
+        const outputText = hasInputUnit
+          ? `${formatted}${outputSeparator}${to.symbol}`
+          : formatted;
         if (hasSelection) {
           await editor.edit((edit) => {
-            edit.replace(selection!, formatted);
+            edit.replace(selection!, outputText);
           });
         } else {
           const position = selection!.active;
           await editor.edit((edit) => {
-            edit.insert(position, formatted);
+            edit.insert(position, outputText);
           });
         }
       }
