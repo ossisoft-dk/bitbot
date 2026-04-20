@@ -12,6 +12,7 @@ BitBot — a VS Code extension that converts between digital storage units (bits
 npm install          # Install dependencies
 npm run compile      # Build (tsc)
 npm run watch        # Watch mode for development
+npm test             # Run tests (vitest)
 ```
 
 Debug: open this folder in VS Code and press **F5** (launches Extension Development Host via `.vscode/launch.json`).
@@ -30,7 +31,7 @@ Key design decisions:
 - **Base-unit conversion**: All 20 units convert via bits as the intermediate. `convert(value, from, to)` = `value * from.toBits / to.toBits`. Adding a new unit is just one entry in the UNITS array.
 - **parseUnit()**: Regex-based auto-detection of `"128kB"`-style input. Captures the separator (space or none) to preserve it in output.
 - **Output unit**: Only appended when the input had a unit. Preserves the input's spacing style.
-- **No external dependencies** beyond `@types/vscode`, `@types/node`, and `typescript`.
+- **No external dependencies** beyond `@types/vscode`, `@types/node`, `typescript`, and `vitest` (dev).
 
 ## Git
 
