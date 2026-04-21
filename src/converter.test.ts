@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { convert, parseUnit, findUnit, UNITS, convertDigitalUnits } from './converter';
+import { formatConversionResult } from './formatter';
 
 describe('convert', () => {
   it('converts bits to bytes', () => {
@@ -290,6 +291,143 @@ describe('findUnit', () => {
     ['byte', 'Byte', 'BYTE'],
   ])('findUnit full name "%s" returns %s', (input, expectedName) => {
     expect(findUnit(input)?.name).toBe(expectedName);
+  });
+});
+
+describe('parseUnit full-name detection', () => {
+  it('marks unit as detected by full name when input is "128kilobyte"', () => {
+    const result = parseUnit('128kilobyte');
+    expect(result).toBeDefined();
+    expect(result!.detectedAsName).toBe(true);
+  });
+
+  it('marks unit as NOT detected by full name when input is "128kB"', () => {
+    const result = parseUnit('128kB');
+    expect(result).toBeDefined();
+    expect(result!.detectedAsName).toBe(false);
+  });
+
+  it('marks unit as detected by full name when input is "128 Kilobyte"', () => {
+    const result = parseUnit('128 Kilobyte');
+    expect(result).toBeDefined();
+    expect(result!.detectedAsName).toBe(true);
+  });
+
+  it('marks unit as NOT detected by full name when input is "128 B"', () => {
+    const result = parseUnit('128 B');
+    expect(result).toBeDefined();
+    expect(result!.detectedAsName).toBe(false);
+  });
+
+  it('marks unit as detected by full name for "1024 gibibyte"', () => {
+    const result = parseUnit('1024 gibibyte');
+    expect(result).toBeDefined();
+    expect(result!.detectedAsName).toBe(true);
+  });
+
+  it('marks unit as NOT detected by full name for "1024 GiB"', () => {
+    const result = parseUnit('1024 GiB');
+    expect(result).toBeDefined();
+    expect(result!.detectedAsName).toBe(false);
+  });
+});
+
+describe('convertDigitalUnits full-name preservation', () => {
+  it('preserves full name in output when input was detected by full name', () => {
+    const kB = UNITS.find((u) => u.name === 'Kilobyte')!;
+    const B = UNITS.find((u) => u.name === 'Byte')!;
+    const result = convertDigitalUnits({
+      value: 128,
+      from: kB,
+      to: B,
+      fromDisplayName: 'Kilobyte',
+      toDisplayName: 'B',
+    });
+    expect(result.fromDisplayName).toBe('Kilobyte');
+    expect(result.toDisplayName).toBe('B');
+  });
+
+  it('preserves symbol in output when input was detected by symbol', () => {
+    const kB = UNITS.find((u) => u.symbol === 'kB')!;
+    const B = UNITS.find((u) => u.symbol === 'B')!;
+    const result = convertDigitalUnits({
+      value: 128,
+      from: kB,
+      to: B,
+      fromDisplayName: 'kB',
+      toDisplayName: 'B',
+    });
+    expect(result.fromDisplayName).toBe('kB');
+    expect(result.toDisplayName).toBe('B');
+  });
+});
+
+describe('formatConversionResult full-name preservation', () => {
+  it('uses full name when fromDisplayName is a full unit name', () => {
+    const result = formatConversionResult(
+      128,
+      { symbol: 'kB' },
+      128000,
+      { symbol: 'B' },
+      '',
+      'Kilobyte',
+      'Byte',
+    );
+    expect(result).toBe('128000Byte');
+  });
+
+  it('uses full name with space separator when fromDisplayName is a full unit name', () => {
+    const result = formatConversionResult(
+      128,
+      { symbol: 'kB' },
+      128000,
+      { symbol: 'B' },
+      ' ',
+      'Kilobyte',
+      'Byte',
+    );
+    expect(result).toBe('128000 Byte');
+  });
+
+  it('uses symbol when fromDisplayName is a symbol', () => {
+    const result = formatConversionResult(
+      128,
+      { symbol: 'kB' },
+      128000,
+      { symbol: 'B' },
+      '',
+      'kB',
+      'B',
+    );
+    expect(result).toBe('128000B');
+  });
+});
+
+describe('formatConversionResult full-name in output', () => {
+  it('includes full name in formatted output when to unit was detected by full name', () => {
+    const result = formatConversionResult(
+      128,
+      { symbol: 'kB' },
+      128000,
+      { symbol: 'B' },
+      '',
+      'Kilobyte',
+      'Byte',
+    );
+    expect(result).toContain('Byte');
+  });
+
+  it('includes symbol in formatted output when to unit was detected by symbol', () => {
+    const result = formatConversionResult(
+      128,
+      { symbol: 'kB' },
+      128000,
+      { symbol: 'B' },
+      '',
+      'kB',
+      'B',
+    );
+    expect(result).toContain('B');
   });
 });
 

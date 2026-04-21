@@ -4,9 +4,11 @@ export function formatConversionResult(
   result: number,
   resultUnit: { symbol: string },
   separator: string,
+  fromDisplayName: string,
+  toDisplayName: string,
 ): string {
   const resultFormatted = formatNumber(result);
-  return `${resultFormatted}${separator}${resultUnit.symbol}`;
+  return `${resultFormatted}${separator}${toDisplayName}`;
 }
 
 export function formatNumber(value: number): string {

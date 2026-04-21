@@ -15,6 +15,8 @@ export function activate(context: vscode.ExtensionContext) {
       let value: number;
       let outputSeparator = '';
       let hasInputUnit = false;
+      let fromDisplayName = '';
+      let toDisplayName = '';
 
       if (hasSelection) {
         const selectedText = editor!.document.getText(selection);
@@ -24,6 +26,7 @@ export function activate(context: vscode.ExtensionContext) {
           value = parsed.value;
           outputSeparator = parsed.separator;
           hasInputUnit = true;
+          fromDisplayName = parsed.detectedAsName ? parsed.unit.name : parsed.unit.symbol;
         } else {
           const floatVal = parseFloat(selectedText);
           if (isNaN(floatVal)) {
@@ -44,6 +47,7 @@ export function activate(context: vscode.ExtensionContext) {
           from = parsed.unit;
           outputSeparator = parsed.separator;
           hasInputUnit = true;
+          fromDisplayName = parsed.detectedAsName ? parsed.unit.name : parsed.unit.symbol;
         }
       }
 
@@ -61,10 +65,11 @@ export function activate(context: vscode.ExtensionContext) {
       }
 
       const to = toItem;
+      toDisplayName = toItem.name;
 
-      const conversion = convertDigitalUnits({ value, from, to });
+      const conversion = convertDigitalUnits({ value, from: from!, to, fromDisplayName, toDisplayName });
       const outputText = hasInputUnit
-        ? formatConversionResult(value, from, conversion.result, to, outputSeparator)
+        ? formatConversionResult(value, from!, conversion.result, to, outputSeparator, fromDisplayName, toDisplayName)
         : conversion.resultFormatted;
 
       if (editor) {
@@ -81,7 +86,7 @@ export function activate(context: vscode.ExtensionContext) {
       }
 
       vscode.window.showInformationMessage(
-        `${conversion.inputFormatted} ${conversion.from.symbol} = ${conversion.resultFormatted} ${conversion.to.symbol}`,
+        `${conversion.inputFormatted} ${conversion.fromDisplayName} = ${conversion.resultFormatted} ${conversion.toDisplayName}`,
       );
     },
   );

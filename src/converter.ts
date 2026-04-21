@@ -46,12 +46,33 @@ export function findUnit(symbol: string): UnitDef | undefined {
   return UNITS.find((u) => u.name.toLowerCase() === lower);
 }
 
+export interface FindUnitResult {
+  unit: UnitDef;
+  detectedAsName: boolean;
+}
+
+export function findUnitWithDetection(symbol: string): FindUnitResult | undefined {
+  // Priority 1: exact symbol match
+  const exact = UNITS.find((u) => u.symbol === symbol);
+  if (exact) return { unit: exact, detectedAsName: false };
+  // Priority 2: case-insensitive symbol match
+  const lower = symbol.toLowerCase();
+  const bySymbol = UNITS.find((u) => u.symbol.toLowerCase() === lower);
+  if (bySymbol) return { unit: bySymbol, detectedAsName: false };
+  // Priority 3: case-insensitive name match
+  const byName = UNITS.find((u) => u.name.toLowerCase() === lower);
+  if (byName) return { unit: byName, detectedAsName: true };
+  return undefined;
+}
+
 export interface ConversionResult {
   result: number;
   resultFormatted: string;
   inputFormatted: string;
   from: UnitDef;
   to: UnitDef;
+  fromDisplayName: string;
+  toDisplayName: string;
 }
 
 function formatNumber(value: number): string {
@@ -68,7 +89,13 @@ function formatNumber(value: number): string {
   return str;
 }
 
-export function convertDigitalUnits(input: { value: number; from: UnitDef; to: UnitDef }): ConversionResult {
+export function convertDigitalUnits(input: {
+  value: number;
+  from: UnitDef;
+  to: UnitDef;
+  fromDisplayName: string;
+  toDisplayName: string;
+}): ConversionResult {
   const result = convert(input.value, input.from, input.to);
   return {
     result,
@@ -76,10 +103,12 @@ export function convertDigitalUnits(input: { value: number; from: UnitDef; to: U
     inputFormatted: formatNumber(input.value),
     from: input.from,
     to: input.to,
+    fromDisplayName: input.fromDisplayName,
+    toDisplayName: input.toDisplayName,
   };
 }
 
-export function parseUnit(text: string): { value: number; unit: UnitDef; separator: string } | undefined {
+export function parseUnit(text: string): { value: number; unit: UnitDef; separator: string; detectedAsName: boolean } | undefined {
   const match = text.match(/^\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)(\s?)([a-zA-Z]+)\s*$/);
   if (!match) {
     return undefined;
@@ -88,10 +117,10 @@ export function parseUnit(text: string): { value: number; unit: UnitDef; separat
   const value = parseFloat(match[1]);
   const separator = match[2];
   const symbol = match[3];
-  const unit = findUnit(symbol);
-  if (!unit || isNaN(value)) {
+  const result = findUnitWithDetection(symbol);
+  if (!result || isNaN(value)) {
     return undefined;
   }
 
-  return { value, unit, separator };
+  return { value, unit: result.unit, separator, detectedAsName: result.detectedAsName };
 }

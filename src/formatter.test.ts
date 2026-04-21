@@ -48,17 +48,17 @@ describe('formatNumber', () => {
 
 describe('formatConversionResult', () => {
   it('formats with no separator', () => {
-    const result = formatConversionResult(128, { symbol: 'kB' }, 128000, { symbol: 'B' }, '');
+    const result = formatConversionResult(128, { symbol: 'kB' }, 128000, { symbol: 'B' }, '', 'kB', 'B');
     expect(result).toBe('128000B');
   });
 
   it('formats with space separator', () => {
-    const result = formatConversionResult(128, { symbol: 'kB' }, 128000, { symbol: 'B' }, ' ');
+    const result = formatConversionResult(128, { symbol: 'kB' }, 128000, { symbol: 'B' }, ' ', 'kB', 'B');
     expect(result).toBe('128000 B');
   });
 
   it('preserves decimal formatting', () => {
-    const result = formatConversionResult(1.5, { symbol: 'GiB' }, 1.610612736, { symbol: 'GB' }, '');
+    const result = formatConversionResult(1.5, { symbol: 'GiB' }, 1.610612736, { symbol: 'GB' }, '', 'GiB', 'GB');
     expect(result).toBe('1.610612736GB');
   });
 
