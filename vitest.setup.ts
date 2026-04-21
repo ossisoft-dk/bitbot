@@ -1,8 +1,10 @@
 import { vi } from 'vitest';
 
-let quickPickReturnValue: Array<{ label: string; description?: string }> | null = null;
+let quickPickReturnValue: Array<{ label: string; description?: string }> | null | undefined = null;
+let quickPickExplicitlySet = false;
 let quickPickCallCount = 0;
-let inputBoxReturnValue: string | null = null;
+let inputBoxReturnValue: string | null | undefined = null;
+let inputBoxExplicitlySet = false;
 let inputBoxCallCount = 0;
 const mockTextEditCalls: Array<{ type: string; range?: any; text?: string; position?: any }> = [];
 
@@ -25,11 +27,13 @@ const mockWindow: any = {
   get activeTextEditor() { return editorRef.current; },
   showQuickPick: vi.fn(async (items: Array<{ label: string; description?: string }>) => {
     quickPickCallCount++;
-    return quickPickReturnValue ?? items[quickPickCallCount - 1] ?? items[0] ?? null;
+    if (quickPickExplicitlySet) return quickPickReturnValue;
+    return items[quickPickCallCount - 1] ?? items[0] ?? null;
   }),
   showInputBox: vi.fn(async () => {
     inputBoxCallCount++;
-    return inputBoxReturnValue ?? undefined;
+    if (inputBoxExplicitlySet) return inputBoxReturnValue;
+    return undefined;
   }),
   showErrorMessage: vi.fn(async () => {}),
   showInformationMessage: vi.fn(async () => {}),
@@ -67,7 +71,11 @@ globalThis.__bitbotMocks = {
   getTextEditCalls: () => mockTextEditCalls,
   resetMocks: () => {
     quickPickCallCount = 0;
+    quickPickExplicitlySet = false;
+    quickPickReturnValue = null;
     inputBoxCallCount = 0;
+    inputBoxExplicitlySet = false;
+    inputBoxReturnValue = null;
     mockTextEditCalls.length = 0;
     editorRef.current = {
       selection: { isEmpty: false, active: { line: 0, character: 0 } },
@@ -82,7 +90,7 @@ globalThis.__bitbotMocks = {
       }),
     };
   },
-  setQuickPickReturnValue: (value: any) => { quickPickReturnValue = value; },
-  setInputBoxReturnValue: (value: any) => { inputBoxReturnValue = value; },
+  setQuickPickReturnValue: (value: any) => { quickPickReturnValue = value; quickPickExplicitlySet = true; },
+  setInputBoxReturnValue: (value: any) => { inputBoxReturnValue = value; inputBoxExplicitlySet = true; },
   setActiveEditor: (editor: any) => { editorRef.current = editor; },
 };
