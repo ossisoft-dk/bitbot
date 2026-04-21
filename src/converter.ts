@@ -35,7 +35,15 @@ export function convert(value: number, from: UnitDef, to: UnitDef): number {
 }
 
 export function findUnit(symbol: string): UnitDef | undefined {
-  return UNITS.find((u) => u.symbol === symbol);
+  // Priority 1: exact symbol match (preserves existing behavior)
+  const exact = UNITS.find((u) => u.symbol === symbol);
+  if (exact) return exact;
+  // Priority 2: case-insensitive symbol match
+  const lower = symbol.toLowerCase();
+  const bySymbol = UNITS.find((u) => u.symbol.toLowerCase() === lower);
+  if (bySymbol) return bySymbol;
+  // Priority 3: case-insensitive name match
+  return UNITS.find((u) => u.name.toLowerCase() === lower);
 }
 
 export interface ConversionResult {
