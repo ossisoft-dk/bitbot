@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { convert, parseUnit, findUnit, UNITS, convertDigitalUnits } from './converter';
 
 describe('convert', () => {
