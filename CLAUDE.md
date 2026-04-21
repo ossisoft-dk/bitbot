@@ -13,6 +13,7 @@ npm install          # Install dependencies
 npm run compile      # Build (tsc)
 npm run watch        # Watch mode for development
 npm test             # Run tests (vitest)
+npm run coverage     # Run tests with coverage
 ```
 
 Debug: open this folder in VS Code and press **F5** (launches Extension Development Host via `.vscode/launch.json`).
@@ -32,6 +33,10 @@ Key design decisions:
 - **parseUnit()**: Regex-based auto-detection of `"128kB"`-style input. Captures the separator (space or none) to preserve it in output.
 - **Output unit**: Only appended when the input had a unit. Preserves the input's spacing style.
 - **No external dependencies** beyond `@types/vscode`, `@types/node`, `typescript`, and `vitest` (dev).
+
+## Testing
+
+Always use TDD: write failing tests first, verify they fail, then implement. All new code must achieve 100% statement coverage. Run `npm run coverage` before considering work done.
 
 ## Git
 
