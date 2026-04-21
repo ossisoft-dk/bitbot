@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
-import { UnitDef, convert, parseUnit } from './converter';
-import { formatNumber } from './formatter';
+import { UnitDef, convertDigitalUnits, parseUnit } from './converter';
+import { formatConversionResult } from './formatter';
 import { showUnitQuickPick, showValueInput } from './ui';
 
 export function activate(context: vscode.ExtensionContext) {
@@ -62,13 +62,12 @@ export function activate(context: vscode.ExtensionContext) {
 
       const to = toItem;
 
-      const result = convert(value, from, to);
-      const formatted = formatNumber(result);
+      const conversion = convertDigitalUnits({ value, from, to });
+      const outputText = hasInputUnit
+        ? formatConversionResult(value, from, conversion.result, to, outputSeparator)
+        : conversion.resultFormatted;
 
       if (editor) {
-        const outputText = hasInputUnit
-          ? `${formatted}${outputSeparator}${to.symbol}`
-          : formatted;
         if (hasSelection) {
           await editor.edit((edit) => {
             edit.replace(selection!, outputText);
@@ -82,7 +81,7 @@ export function activate(context: vscode.ExtensionContext) {
       }
 
       vscode.window.showInformationMessage(
-        `${formatNumber(value)} ${from.symbol} = ${formatted} ${to.symbol}`,
+        `${conversion.inputFormatted} ${conversion.from.symbol} = ${conversion.resultFormatted} ${conversion.to.symbol}`,
       );
     },
   );

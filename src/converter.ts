@@ -38,6 +38,39 @@ export function findUnit(symbol: string): UnitDef | undefined {
   return UNITS.find((u) => u.symbol === symbol);
 }
 
+export interface ConversionResult {
+  result: number;
+  resultFormatted: string;
+  inputFormatted: string;
+  from: UnitDef;
+  to: UnitDef;
+}
+
+function formatNumber(value: number): string {
+  if (value === 0) {
+    return '0';
+  }
+  const abs = Math.abs(value);
+  if (abs >= 1e15 || abs < 1e-10) {
+    return value.toExponential(6);
+  }
+  let str = value.toFixed(10);
+  str = str.replace(/(\.\d*?)0+$/, '$1');
+  str = str.replace(/\.$/, '');
+  return str;
+}
+
+export function convertDigitalUnits(input: { value: number; from: UnitDef; to: UnitDef }): ConversionResult {
+  const result = convert(input.value, input.from, input.to);
+  return {
+    result,
+    resultFormatted: formatNumber(result),
+    inputFormatted: formatNumber(input.value),
+    from: input.from,
+    to: input.to,
+  };
+}
+
 export function parseUnit(text: string): { value: number; unit: UnitDef; separator: string } | undefined {
   const match = text.match(/^\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)(\s?)([a-zA-Z]+)\s*$/);
   if (!match) {

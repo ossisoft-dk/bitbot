@@ -1,4 +1,4 @@
-import { convert, parseUnit, findUnit, UNITS } from './converter';
+import { convert, parseUnit, findUnit, UNITS, convertDigitalUnits } from './converter';
 
 describe('convert', () => {
   it('converts bits to bytes', () => {
@@ -134,5 +134,48 @@ describe('findUnit', () => {
 
   it('returns undefined for unknown symbol', () => {
     expect(findUnit('xyz')).toBeUndefined();
+  });
+});
+
+describe('convertDigitalUnits', () => {
+  it('converts 128kB to bytes', () => {
+    const kB = UNITS.find((u) => u.symbol === 'kB')!;
+    const B = UNITS.find((u) => u.symbol === 'B')!;
+    const result = convertDigitalUnits({ value: 128, from: kB, to: B });
+    expect(result.result).toBe(128 * 1000);
+    expect(result.resultFormatted).toBe('128000');
+    expect(result.inputFormatted).toBe('128');
+    expect(result.from.symbol).toBe('kB');
+    expect(result.to.symbol).toBe('B');
+  });
+
+  it('converts 1GiB to GB', () => {
+    const gib = UNITS.find((u) => u.symbol === 'GiB')!;
+    const gb = UNITS.find((u) => u.symbol === 'GB')!;
+    const result = convertDigitalUnits({ value: 1, from: gib, to: gb });
+    expect(result.result).toBeCloseTo(1.073741824, 6);
+  });
+
+  it('handles zero input', () => {
+    const bit = UNITS.find((u) => u.symbol === 'bit')!;
+    const byte = UNITS.find((u) => u.symbol === 'B')!;
+    const result = convertDigitalUnits({ value: 0, from: bit, to: byte });
+    expect(result.result).toBe(0);
+    expect(result.resultFormatted).toBe('0');
+  });
+
+  it('handles negative values', () => {
+    const bit = UNITS.find((u) => u.symbol === 'bit')!;
+    const byte = UNITS.find((u) => u.symbol === 'B')!;
+    const result = convertDigitalUnits({ value: -8, from: bit, to: byte });
+    expect(result.result).toBe(-1);
+    expect(result.resultFormatted).toBe('-1');
+  });
+
+  it('handles large numbers with scientific notation', () => {
+    const piB = UNITS.find((u) => u.symbol === 'PiB')!;
+    const bit = UNITS.find((u) => u.symbol === 'bit')!;
+    const result = convertDigitalUnits({ value: 1, from: piB, to: bit });
+    expect(result.resultFormatted).toMatch(/e\+/);
   });
 });

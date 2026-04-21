@@ -1,4 +1,4 @@
-import { formatNumber } from './formatter';
+import { formatNumber, formatConversionResult } from './formatter';
 
 describe('formatNumber', () => {
   it('formats zero', () => {
@@ -42,5 +42,27 @@ describe('formatNumber', () => {
   it('formats numbers just above scientific notation threshold', () => {
     const result = formatNumber(1e-10);
     expect(result).not.toMatch(/e/);
+  });
+});
+
+describe('formatConversionResult', () => {
+  it('formats with no separator', () => {
+    const result = formatConversionResult(128, { symbol: 'kB' }, 128000, { symbol: 'B' }, '');
+    expect(result).toBe('128000B');
+  });
+
+  it('formats with space separator', () => {
+    const result = formatConversionResult(128, { symbol: 'kB' }, 128000, { symbol: 'B' }, ' ');
+    expect(result).toBe('128000 B');
+  });
+
+  it('preserves decimal formatting', () => {
+    const result = formatConversionResult(1.5, { symbol: 'GiB' }, 1.610612736, { symbol: 'GB' }, '');
+    expect(result).toBe('1.610612736GB');
+  });
+
+  it('handles scientific notation for large results', () => {
+    const result = formatConversionResult(1, { symbol: 'PiB' }, 9007199254740880, { symbol: 'B' }, '');
+    expect(result).toMatch(/e\+/);
   });
 });
