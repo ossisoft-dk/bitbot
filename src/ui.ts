@@ -21,7 +21,7 @@ export async function showUnitQuickPick(
 }
 
 export async function showValueInput(): Promise<
-  { value: number; unit: UnitDef | undefined; separator: string } | undefined
+  { value: number; unit: UnitDef | undefined; separator: string; detectedAsName: boolean } | undefined
 > {
   const raw = await vscode.window.showInputBox({
     placeHolder: 'Enter a numeric value (e.g. 128kB)',
@@ -47,5 +47,5 @@ export async function showValueInput(): Promise<
   const value = parseFloat(raw);
   return isNaN(value)
     ? undefined
-    : { value, unit: undefined, separator: ' ' };
+    : { value, unit: undefined, separator: ' ', detectedAsName: false };
 }
