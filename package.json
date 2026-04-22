@@ -36,7 +36,7 @@
     "vitest": "^4.1.4"
   },
   "license": "MIT",
-  "icon": "icon.svg",
+  "icon": "icon.png",
   "keywords": [
     "unit conversion",
     "bits",
