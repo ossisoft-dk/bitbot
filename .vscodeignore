@@ -3,3 +3,12 @@ coverage/
 .vscode/
 *.vsix
 *.code-workspace
+
+# ignore docs and internal config
+.gitignore
+CLAUDE.md
+LICENSE.txt
+changelog.md
+.claude/
+src/
+.github/
