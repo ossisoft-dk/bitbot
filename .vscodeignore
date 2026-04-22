@@ -19,6 +19,7 @@ vitest.config.js
 vitest.config.js.map
 vitest.config.ts
 vitest.setup.ts
+tsconfig.json
 
 # ignore test files in out/
 out/*test*.js
