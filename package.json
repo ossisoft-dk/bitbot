@@ -1,14 +1,14 @@
 {
-  "name": "bitbot-unit-converter",
+  "name": "@ossisoft/bitbot-unit-converter",
   "displayName": "BitBot - Digital Unit Converter",
   "description": "Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants)",
-  "version": "0.1.0",
-  "publisher": "bitbot",
+  "version": "0.0.1",
+  "publisher": "ossipoff",
   "engines": {
     "vscode": "^1.100.0"
   },
   "categories": [
-    "Other"
+    "Utilities"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
@@ -34,5 +34,19 @@
     "@vitest/coverage-v8": "^4.1.4",
     "typescript": "^5.9.2",
     "vitest": "^4.1.4"
+  },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "keywords": [
+    "unit conversion",
+    "bits",
+    "bytes",
+    "digital storage",
+    "converter",
+    "utility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ossisoft-dk/bitbot"
   }
 }
