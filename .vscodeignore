@@ -12,3 +12,15 @@ changelog.md
 .claude/
 src/
 .github/
+
+# ignore assets we don't ship
+*.svg
+vitest.config.js
+vitest.config.js.map
+vitest.config.ts
+vitest.setup.ts
+
+# ignore test files in out/
+out/*test*.js
+out/*test*.js.map
+out/__mocks__
