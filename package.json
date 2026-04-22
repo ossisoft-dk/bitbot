@@ -1,5 +1,5 @@
 {
-  "name": "@ossisoft/bitbot-unit-converter",
+  "name": "ossisoft-dk-bitbot",
   "displayName": "BitBot - Digital Unit Converter",
   "description": "Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants)",
   "version": "0.0.1",
