@@ -1,0 +1,38 @@
+# BitBot – Digital Unit Converter
+
+Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants).
+
+## Features
+
+- Convert any of the 20 supported units (e.g., `bits`, `bytes`, `KB`, `kB`, `KiB`, `MB`, etc.).
+- Auto‑detects unit suffixes (`128kB`, `256 KB`, `512KiB`).
+- Preserves the input spacing style in the output.
+
+## Icon
+
+## Usage
+
+1. Open the Command Palette (`Ctrl+Shift+P`).
+2. Run **Convert Digital Units**.
+3. Follow the sequential dialog:
+   - Pick a source unit.
+   - Enter the value.
+   - Pick a target unit.
+4. The result is displayed in the terminal.
+
+## Extension Settings
+
+Currently no settings are exposed.
+
+## Known Issues
+
+- None reported.
+
+## Release Notes
+
+### 0.0.1
+- Initial release with core conversion logic and UI.
+
+---
+
+*Created with ❤️ by ossisoft.*
