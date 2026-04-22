@@ -8,7 +8,7 @@
     "vscode": "^1.100.0"
   },
   "categories": [
-    "Utilities"
+    "Other"
   ],
   "activationEvents": [],
   "main": "./out/extension.js",
