@@ -25,3 +25,6 @@ tsconfig.json
 out/*test*.js
 out/*test*.js.map
 out/__mocks__
+
+# ignore source maps in published extension
+out/*.js.map
