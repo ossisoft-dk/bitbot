@@ -2,23 +2,35 @@
 
 Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants).
 
+## Installation
+
+1. Open the Extensions view (`Ctrl+Shift+X`).
+2. Search for **BitBot**.
+3. Click **Install**.
+
+Alternatively, install via the Marketplace URL: [BitBot on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ossisoft-dk.bitbot)
+
 ## Features
 
 - Convert any of the 20 supported units (e.g., `bits`, `bytes`, `KB`, `kB`, `KiB`, `MB`, etc.).
 - Auto‑detects unit suffixes (`128kB`, `256 KB`, `512KiB`).
 - Preserves the input spacing style in the output.
 
-## Icon
-
 ## Usage
 
 1. Open the Command Palette (`Ctrl+Shift+P`).
-2. Run **Convert Digital Units**.
+2. Run **BitBot: Convert Digital Units**.
 3. Follow the sequential dialog:
    - Pick a source unit.
    - Enter the value.
    - Pick a target unit.
 4. The result is displayed in the terminal.
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| `BitBot: Convert Digital Units` | Launch the unit conversion dialog |
 
 ## Extension Settings
 

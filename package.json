@@ -1,5 +1,5 @@
 {
-  "name": "ossisoft-dk-bitbot",
+  "name": "bitbot",
   "displayName": "BitBot - Digital Unit Converter",
   "description": "Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants)",
   "version": "0.0.1",
@@ -26,14 +26,16 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "build": "vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.100.0",
     "@vitest/coverage-v8": "^4.1.4",
     "typescript": "^5.9.2",
-    "vitest": "^4.1.4"
+    "vitest": "^4.1.4",
+    "@vscode/vsce": "^3.0.0"
   },
   "license": "MIT",
   "icon": "icon.png",

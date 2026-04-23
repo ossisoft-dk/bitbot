@@ -14,6 +14,7 @@ npm run compile      # Build (tsc)
 npm run watch        # Watch mode for development
 npm test             # Run tests (vitest)
 npm run coverage     # Run tests with coverage
+npm run build        # Build VSIX package
 ```
 
 Debug: open this folder in VS Code and press **F5** (launches Extension Development Host via `.vscode/launch.json`).
