@@ -42,3 +42,12 @@ Always use TDD: write failing tests first, verify they fail, then implement. All
 ## Git
 
 Use semantic commit messages (`feat:`, `fix:`, `refactor:`, etc.). No co-authorship lines. Stage files explicitly (never `git add -A`).
+
+## Release
+
+1. Update `CHANGELOG.md` with a new section for the version being released.
+2. Bump the version in `package.json`.
+3. Commit both files together.
+4. Create a tag: `git tag v<major>.<minor>.<patch>`.
+5. Run `npm run build` to produce the updated VSIX.
+6. Push commits and tags before publishing to the Marketplace.
