@@ -45,9 +45,13 @@ Use semantic commit messages (`feat:`, `fix:`, `refactor:`, etc.). No co-authors
 
 ## Release
 
-1. Update `CHANGELOG.md` with a new section for the version being released.
-2. Bump the version in `package.json`.
-3. Commit both files together.
-4. Create a tag: `git tag v<major>.<minor>.<patch>`.
-5. Run `npm run build` to produce the updated VSIX.
-6. Push commits and tags before publishing to the Marketplace.
+1. Check that no tag for the target version already exists (`git tag -l v<major>.<minor>.<patch>`).
+2. Check that no CHANGELOG entry for the target version already exists.
+3. Update `CHANGELOG.md` with a new section for the version being released.
+4. Bump the version in `package.json`.
+5. Commit both files together.
+6. Create a tag: `git tag v<major>.<minor>.<patch>`.
+7. Run `npm run build` to produce the updated VSIX.
+8. Push commits and tags before publishing to the Marketplace.
+
+**Never run the release flow twice** — always verify the tag and CHANGELOG don't already exist before proceeding.
