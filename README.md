@@ -1,6 +1,6 @@
-# BitBot – Digital Unit Converter
+# BitBot – Bits & Bytes Converter
 
-Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants).
+Quickly convert between bits, bytes, KB, KiB, MB, and more.
 
 ## Installation
 
