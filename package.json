@@ -16,7 +16,7 @@
     "commands": [
       {
         "command": "bitbot.convert",
-        "title": "Convert Digital Units",
+        "title": "Convert Bits & Bytes",
         "category": "BitBot"
       }
     ]

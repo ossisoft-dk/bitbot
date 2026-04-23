@@ -19,7 +19,7 @@ Alternatively, install via the Marketplace URL: [BitBot on VS Code Marketplace](
 ## Usage
 
 1. Open the Command Palette (`Ctrl+Shift+P`).
-2. Run **BitBot: Convert Digital Units**.
+2. Run **BitBot: Convert Bits & Bytes**.
 3. Follow the sequential dialog:
    - Pick a source unit.
    - Enter the value.
@@ -38,7 +38,7 @@ You can also use BitBot directly in the editor:
 
 | Command | Description |
 |---------|-------------|
-| `BitBot: Convert Digital Units` | Launch the unit conversion dialog |
+| `BitBot: Convert Bits & Bytes` | Launch the bits & bytes conversion dialog |
 
 ## Extension Settings
 
