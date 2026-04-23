@@ -26,6 +26,14 @@ Alternatively, install via the Marketplace URL: [BitBot on VS Code Marketplace](
    - Pick a target unit.
 4. The result is displayed in the terminal.
 
+### Quick conversion from editor
+
+You can also use BitBot directly in the editor:
+
+- **Select a value with a unit** (e.g. `128kB`) — auto-detects the source unit and value, skips those steps, and replaces the selection with the result.
+- **Select just a number** (e.g. `128`) — uses it as the value, skips the value input step, and replaces the selection.
+- **No selection** — falls back to the full dialog as described above.
+
 ## Commands
 
 | Command | Description |

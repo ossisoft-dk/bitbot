@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.0.2] - 2026-04-23
+### Changed
+- Display name updated to "BitBot – Bits & Bytes Converter"
+- README updated with quick conversion from editor docs
+- Source maps excluded from published VSIX
+
 ## [0.0.1] - 2026-04-22
 ### Added
 - Core unit conversion logic with auto-detection.
