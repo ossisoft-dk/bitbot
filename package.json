@@ -2,7 +2,7 @@
   "name": "bitbot",
   "displayName": "BitBot – Bits & Bytes Converter",
   "description": "Quickly convert between bits, bytes, KB, KiB, MB, and more",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "ossisoft-dk",
   "engines": {
     "vscode": "^1.100.0"
