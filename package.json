@@ -1,7 +1,7 @@
 {
   "name": "bitbot",
-  "displayName": "BitBot - Digital Unit Converter",
-  "description": "Convert between digital storage units (bits, bytes, and their binary/decimal prefixed variants)",
+  "displayName": "BitBot – Bits & Bytes Converter",
+  "description": "Quickly convert between bits, bytes, KB, KiB, MB, and more",
   "version": "0.0.1",
   "publisher": "ossisoft-dk",
   "engines": {
